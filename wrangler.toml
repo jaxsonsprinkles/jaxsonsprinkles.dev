@@ -1,0 +1,15 @@
+# Cloudflare Pages project for go.jaxsonsprinkles.dev (gated guide pages + admin).
+# The main site is unrelated and still deploys to GitHub Pages.
+name = "jaxson-gate"
+pages_build_output_dir = "dist-gate"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jaxson-gate"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "FILES"
+id = "00000000000000000000000000000000"

@@ -64,7 +64,7 @@ export async function handle(request: Request, env: Env): Promise<Response> {
     if (path[0] === "api") return await api(request, env, path.slice(1));
     if (request.method !== "GET" && request.method !== "HEAD") throw new HttpError(405, "Method not allowed.");
     if (!path.length) return Response.redirect(MAIN_SITE, 302);
-    if (path[0] === "assets" || url.pathname === "/favicon.svg") return await env.ASSETS.fetch(request);
+    if (path[0] === "assets" || url.pathname === "/favicon.svg" || url.pathname === "/avatar.jpg") return await env.ASSETS.fetch(request);
     if (url.pathname === "/admin" || url.pathname === "/admin/") return await shell(request, env, "/admin", 200, {});
 
     // Everything else is a gate link. Fill in the link-preview tags per slug.

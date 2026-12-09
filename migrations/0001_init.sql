@@ -29,12 +29,11 @@ CREATE TABLE signups (
   UNIQUE (page_id, email)
 );
 
--- One row per person: the future mailing list.
+-- One row per person. The form shows no marketing notice, so this does not record consent.
 CREATE TABLE contacts (
   email TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   first_slug TEXT NOT NULL,
-  consent_at TEXT NOT NULL,
   unsubscribed_at TEXT,
   created_at TEXT NOT NULL
 );

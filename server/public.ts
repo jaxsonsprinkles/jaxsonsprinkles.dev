@@ -74,9 +74,9 @@ export async function claim(request: Request, env: Env, slug: string) {
       ).bind(page.id, page.slug, name, email, now, ip, (request.headers.get("user-agent") ?? "").slice(0, 300)),
       // Never overwrite an existing contact: anyone can type anyone's email.
       env.DB.prepare(
-        `INSERT INTO contacts (email, name, first_slug, consent_at, created_at) VALUES (?, ?, ?, ?, ?)
+        `INSERT INTO contacts (email, name, first_slug, created_at) VALUES (?, ?, ?, ?)
          ON CONFLICT (email) DO NOTHING`,
-      ).bind(email, name, page.slug, now, now),
+      ).bind(email, name, page.slug, now),
     ]);
   }
 

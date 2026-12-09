@@ -155,9 +155,9 @@ const cell = (value: string) => `"${(/^[=+\-@\t\r]/.test(value) ? `'${value}` : 
 
 export async function exportContacts(env: Env) {
   const { results } = await env.DB.prepare(
-    "SELECT email, name, first_slug, consent_at, unsubscribed_at FROM contacts ORDER BY created_at",
+    "SELECT email, name, first_slug, created_at, unsubscribed_at FROM contacts ORDER BY created_at",
   ).all<Record<string, string | null>>();
-  const columns = ["email", "name", "first_slug", "consent_at", "unsubscribed_at"];
+  const columns = ["email", "name", "first_slug", "created_at", "unsubscribed_at"];
   const csv = [columns.join(","), ...results.map((r) => columns.map((c) => cell(r[c] ?? "")).join(","))].join("\r\n");
   return new Response(csv, {
     headers: {

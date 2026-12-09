@@ -1,8 +1,6 @@
 import { RiArrowRightUpLine, RiDownloadLine } from "@remixicon/react";
-import { StrictMode, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { StrictMode, useEffect, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, ButtonLink } from "@/components/base/buttons/button";
-import { Input } from "@/components/base/input/input";
 import { Skeleton } from "@/components/base/skeleton/skeleton";
 import { DirectionProvider } from "@/components/foundations/direction/direction";
 import { api, ApiError } from "@/gate/api";
@@ -14,22 +12,39 @@ const slug = location.pathname.split("/").filter(Boolean)[0]?.toLowerCase() ?? "
 
 function Shell({ wide, children }: { wide?: boolean; children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col items-center px-4 py-8 sm:px-6 sm:py-12">
-      <main className={wide ? "w-full max-w-2xl" : "my-auto w-full max-w-md"}>{children}</main>
-      <footer className="mt-8 text-caption-1-medium text-text-tertiary">
-        <a
-          href="https://jaxsonsprinkles.dev"
-          className="inline-block rounded-md px-2 py-3 outline-none hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-        >
-          jaxsonsprinkles.dev
-        </a>
-      </footer>
+    <div className="flex min-h-dvh flex-col items-center px-6 py-10 sm:py-16">
+      <main className={wide ? "w-full max-w-xl" : "my-auto w-full max-w-sm"}>{children}</main>
     </div>
   );
 }
 
-const card = "rounded-3xl border border-border-button-default bg-background-primary-default p-6 sm:p-8";
-const heading = "text-title-2-medium text-balance break-words text-text-primary";
+// A face, not a logo: this page continues a DM from a person.
+const Byline = () => (
+  <div className="mb-6 flex items-center gap-3">
+    <img src="/avatar.jpg" alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
+    <span className="text-body-medium text-text-secondary">Jaxson Sprinkles</span>
+  </div>
+);
+
+const LEAD = "Here's your ";
+
+// Two-tone like the home page: the lead-in recedes, the thing you're getting stands out.
+function Headline({ text }: { text: string }) {
+  const lead = text.startsWith(LEAD) ? LEAD : "";
+  return (
+    <h1 className="text-[2rem] leading-[1.2] font-medium tracking-[-0.03em] text-balance break-words text-text-primary">
+      {lead && <span className="text-text-tertiary">{lead}</span>}
+      {text.slice(lead.length)}
+    </h1>
+  );
+}
+
+// Flat tint, no gradient or shadow.
+const action =
+  "flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-accent-100 px-4 text-headline-medium text-accent-700 " +
+  "outline-none transition-colors hover:bg-accent-200 focus-visible:ring-2 focus-visible:ring-border-focus-ring disabled:cursor-wait disabled:opacity-60";
+
+const quiet = "text-body-regular text-pretty break-words text-text-secondary";
 
 function Unlocked({ page }: { page: PublicPage }) {
   const reward = page.reward!;
@@ -37,10 +52,11 @@ function Unlocked({ page }: { page: PublicPage }) {
   if (reward.type === "markdown") {
     return (
       <Shell wide>
-        <article className={card}>
-          <h1 className="text-body-medium mb-6 border-b border-separator-border pb-4 break-words text-text-secondary">
-            {page.headline}
-          </h1>
+        <Byline />
+        <article>
+          <header className="mb-8 border-b border-separator-border pb-8">
+            <Headline text={page.headline} />
+          </header>
           <Guide body={reward.body} />
         </article>
       </Shell>
@@ -49,22 +65,36 @@ function Unlocked({ page }: { page: PublicPage }) {
 
   return (
     <Shell>
-      <div className={`${card} flex flex-col gap-5`}>
-        <h1 className={heading}>{page.headline}</h1>
+      <Byline />
+      <div className="flex flex-col gap-6">
+        <Headline text={page.headline} />
         {reward.type === "redirect" ? (
-          <ButtonLink href={reward.url} trailingIcon={RiArrowRightUpLine} className="h-11 w-full">
+          <a href={reward.url} className={action}>
             Open it
-          </ButtonLink>
+            <RiArrowRightUpLine className="size-5" aria-hidden />
+          </a>
         ) : (
-          <>
-            <p className="text-body-regular break-all text-text-secondary">{reward.name}</p>
-            <ButtonLink href={reward.url} leadingIcon={RiDownloadLine} className="h-11 w-full">
+          <div className="flex flex-col gap-3">
+            <a href={reward.url} className={action}>
               Open file
-            </ButtonLink>
-          </>
+              <RiDownloadLine className="size-5" aria-hidden />
+            </a>
+            <p className="text-center text-caption-1-medium break-all text-text-tertiary">{reward.name}</p>
+          </div>
         )}
       </div>
     </Shell>
+  );
+}
+
+// One grouped block with a hairline between rows, instead of two boxed fields.
+function Field({ label, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
+  return (
+    <label className="flex h-14 cursor-text items-center gap-3 px-4">
+      <span className="w-12 shrink-0 text-body-medium text-text-secondary">{label}</span>
+      {/* 16px keeps iOS from zooming on focus. */}
+      <input {...props} className="h-full min-w-0 flex-1 bg-transparent text-[1rem] text-text-primary outline-none placeholder:text-text-placeholder" />
+    </label>
   );
 }
 
@@ -90,23 +120,23 @@ function Form({ page, onUnlock }: { page: PublicPage; onUnlock: (page: PublicPag
 
   return (
     <Shell>
-      <form onSubmit={submit} className={`${card} flex flex-col gap-4`}>
-        <div className="mb-1 flex flex-col gap-2">
-          <h1 className={heading}>{page.headline}</h1>
-          <p className="text-body-regular text-pretty break-words text-text-secondary">{page.copy}</p>
+      <Byline />
+      <form onSubmit={submit} className="flex flex-col gap-4">
+        <div className="mb-2 flex flex-col gap-3">
+          <Headline text={page.headline} />
+          <p className={quiet}>{page.copy}</p>
         </div>
-        <Input label="Name" name="name" autoComplete="name" placeholder="Your name" maxLength={100} isRequired />
-        <Input label="Email" name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} isRequired />
+        <div className="divide-y divide-separator-border overflow-hidden rounded-2xl border border-border-button-default transition-colors focus-within:border-accent-500">
+          <Field label="Name" name="name" autoComplete="name" placeholder="Your name" maxLength={100} required />
+          <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
+        </div>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -start-[9999px] size-px opacity-0" />
         {error && (
           <p role="alert" className="text-body-regular text-text-error-primary">{error}</p>
         )}
-        <Button type="submit" disabled={pending} className="mt-1 h-11 w-full">
+        <button type="submit" disabled={pending} className={action}>
           {pending ? "One sec…" : page.buttonLabel}
-        </Button>
-        <p className="text-caption-1-medium text-center text-balance text-text-tertiary">
-          I may email you now and then. Unsubscribe anytime.
-        </p>
+        </button>
       </form>
     </Shell>
   );
@@ -126,15 +156,14 @@ function App() {
     const missing = error.status === 404;
     return (
       <Shell>
-        <div className={`${card} flex flex-col items-start gap-3`}>
-          <h1 className={heading}>{missing ? "This link isn't available." : "That didn't load."}</h1>
-          <p className="text-body-regular text-text-secondary">
-            {missing ? "Check the link from the video or DM and try again." : error.message}
-          </p>
+        <Byline />
+        <div className="flex flex-col gap-4">
+          <Headline text={missing ? "This link isn't available." : "That didn't load."} />
+          <p className={quiet}>{missing ? "Check the link from the video or DM and try again." : error.message}</p>
           {missing ? (
-            <ButtonLink href="https://jaxsonsprinkles.dev" variant="secondary" className="h-11">Visit my site</ButtonLink>
+            <a href="https://jaxsonsprinkles.dev" className={`${action} mt-2`}>Visit my site</a>
           ) : (
-            <Button variant="secondary" onClick={load} className="h-11">Try again</Button>
+            <button type="button" onClick={load} className={`${action} mt-2`}>Try again</button>
           )}
         </div>
       </Shell>
@@ -144,12 +173,11 @@ function App() {
   if (!page) {
     return (
       <Shell>
-        <div className={`${card} flex flex-col gap-4`} aria-busy="true" aria-label="Loading">
-          <Skeleton className="h-7 w-4/5" />
-          <Skeleton className="h-5 w-3/5" />
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-11 w-full" />
+        <div className="flex flex-col gap-4" aria-busy="true" aria-label="Loading">
+          <Skeleton className="size-12 rounded-full" />
+          <Skeleton className="h-20 w-full" />
+          <Skeleton className="h-28 w-full rounded-2xl" />
+          <Skeleton className="h-12 w-full rounded-2xl" />
         </div>
       </Shell>
     );

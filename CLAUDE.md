@@ -26,6 +26,10 @@ Personal website for jaxsonsprinkles.dev. Vite + React + TypeScript + Tailwind C
 - Add the nav link in `src/components/site/layout.tsx` if the page belongs in the nav.
 - **New blog posts**: add `src/content/<name>.tsx` (body), an entry in `src/content/posts.ts`, a page in `src/pages/posts.tsx`, an HTML shell `blog/<slug>.html`, and its `vite.config.ts` entry.
 
+## Gated links (go.jaxsonsprinkles.dev)
+
+A second app in this repo: `gate/` + `src/gate/` (UI), `server/` + `functions/` (API), `migrations/`. Deployed to Cloudflare Pages, not GitHub Pages. See `GATE.md`.
+
 ## Deployment
 
 Push to `master` → GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys `dist/` to GitHub Pages at jaxsonsprinkles.dev. The repo's Pages source must be set to "GitHub Actions" (Settings → Pages).

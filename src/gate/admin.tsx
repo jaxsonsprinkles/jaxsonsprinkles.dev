@@ -1,4 +1,4 @@
-import { RiAddLine, RiArrowLeftLine, RiCheckLine, RiDeleteBinLine, RiDownloadLine, RiExternalLinkLine, RiFileCopyLine } from "@remixicon/react";
+import { RiAddLine, RiArrowLeftLine, RiCheckLine, RiDeleteBinLine, RiDownloadLine, RiExternalLinkLine, RiEyeLine, RiFileCopyLine } from "@remixicon/react";
 import { StrictMode, useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Chip } from "@/components/base/badges/chip";
@@ -11,7 +11,7 @@ import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from 
 import { Textarea } from "@/components/base/textarea/textarea";
 import { DirectionProvider } from "@/components/foundations/direction/direction";
 import { api, ApiError } from "@/gate/api";
-import { Guide } from "@/gate/guide";
+import { Preview } from "@/gate/preview";
 import { DEFAULT_BUTTON, DEFAULT_COPY, defaultHeadline, linkPath, SLUG_PATTERN, type AdminPage, type RewardType, type Signup } from "../../server/shared";
 import "@/gate/gate.css";
 
@@ -200,7 +200,7 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
   const [saved, setSaved] = useState<AdminPage>();
   const [form, setForm] = useState(blank);
   const [file, setFile] = useState<File>();
-  const [preview, setPreview] = useState(false);
+  const [previewing, setPreviewing] = useState(false);
   const [pending, setPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [message, setMessage] = useState<{ error?: boolean; text: string }>();
@@ -287,14 +287,13 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
           <h1 className="truncate text-title-2-medium">{saved ? saved.slug : "New link"}</h1>
           {saved && <Chip color={live ? "lime" : "gray"} variant="caption">{live ? "Live" : "Draft"}</Chip>}
         </div>
-        {saved && (
-          <div className="flex gap-2">
-            <ButtonLink href={link(saved.slug)} target="_blank" variant="ghost" size="small" trailingIcon={RiExternalLinkLine}>
-              {live ? "View" : "Preview"}
-            </ButtonLink>
-            <CopyLink slug={saved.slug} />
-          </div>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" size="small" leadingIcon={RiEyeLine} onClick={() => setPreviewing(true)}>Preview</Button>
+          {saved && live && (
+            <ButtonLink href={link(saved.slug)} target="_blank" variant="ghost" size="small" trailingIcon={RiExternalLinkLine}>View</ButtonLink>
+          )}
+          {saved && <CopyLink slug={saved.slug} />}
+        </div>
       </div>
 
       <form
@@ -308,16 +307,18 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
           label="Slug"
           value={form.slug}
           onChange={(v) => set("slug")(v.toLowerCase().replace(/[^a-z0-9-]+/g, "-"))}
-          placeholder="email"
-          hint={saved ? "Fixed once created, so links you've shared keep working." : `${location.host}${linkPath(form.slug || "email")}`}
+          autoComplete="off"
+          // Examples here avoid the e-word, or Safari offers to autofill your address.
+          placeholder="resume"
+          hint={saved ? "Fixed once created, so links you've shared keep working." : `${location.host}${linkPath(form.slug || "resume")}`}
           isReadOnly={!!saved}
         />
         <Input
           label="What they're getting"
           value={form.title}
           onChange={set("title")}
-          placeholder="email format template"
-          hint={`Headline: ${form.headline || defaultHeadline(form.title || "email format template")}`}
+          autoComplete="off"
+          placeholder="resume template"
           isRequired
           maxLength={120}
         />
@@ -336,25 +337,14 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
         </div>
 
         {form.rewardType === "markdown" && (
-          <div className="flex flex-col gap-2">
-            {preview ? (
-              <div className="min-h-64 rounded-xl border border-border-button-default p-4">
-                {form.bodyMd.trim() ? <Guide body={form.bodyMd} /> : <p className="text-body-regular text-text-tertiary">Nothing to preview.</p>}
-              </div>
-            ) : (
-              <Textarea
-                label="Guide (Markdown)"
-                value={form.bodyMd}
-                onChange={set("bodyMd")}
-                rows={12}
-                resize="vertical"
-                hint="Wrap a template in ``` to give it a copy button."
-              />
-            )}
-            <Button variant="ghost" size="small" className="self-start" onClick={() => setPreview((p) => !p)}>
-              {preview ? "Back to editing" : "Preview"}
-            </Button>
-          </div>
+          <Textarea
+            label="Guide (Markdown)"
+            value={form.bodyMd}
+            onChange={set("bodyMd")}
+            rows={12}
+            resize="vertical"
+            hint="Wrap a template in ``` to give it a copy button."
+          />
         )}
         {form.rewardType === "redirect" && (
           <Input label="Link to open" type="url" value={form.redirectUrl} onChange={set("redirectUrl")} placeholder="https://docs.google.com/…" />
@@ -374,9 +364,9 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
         <details className="rounded-xl border border-border-button-default px-4">
           <summary className="cursor-pointer py-3 text-body-medium text-text-secondary">Customize the card text</summary>
           <div className="flex flex-col gap-4 pb-4">
-            <Input label="Headline" value={form.headline} onChange={set("headline")} placeholder={defaultHeadline(form.title || "…")} maxLength={160} />
-            <Textarea label="Text under it" value={form.copy} onChange={set("copy")} placeholder={DEFAULT_COPY} rows={2} maxLength={600} />
-            <Input label="Button" value={form.buttonLabel} onChange={set("buttonLabel")} placeholder={DEFAULT_BUTTON} maxLength={40} />
+            <Input label="Headline" value={form.headline} onChange={set("headline")} autoComplete="off" placeholder="Here's your …" maxLength={160} />
+            <Textarea label="Text under it" value={form.copy} onChange={set("copy")} placeholder="Leave empty for the usual line" rows={2} maxLength={600} />
+            <Input label="Button" value={form.buttonLabel} onChange={set("buttonLabel")} autoComplete="off" placeholder={DEFAULT_BUTTON} maxLength={40} />
           </div>
         </details>
 
@@ -405,6 +395,23 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
           )}
         </div>
       </form>
+
+      <Preview
+        isOpen={previewing}
+        onOpenChange={setPreviewing}
+        page={{
+          slug: saved?.slug ?? form.slug,
+          headline: form.headline || defaultHeadline(form.title || "resume template"),
+          copy: form.copy || DEFAULT_COPY,
+          buttonLabel: form.buttonLabel || DEFAULT_BUTTON,
+          reward:
+            form.rewardType === "markdown"
+              ? { type: "markdown", body: form.bodyMd.trim() ? form.bodyMd : "Your guide shows up here." }
+              : form.rewardType === "redirect"
+                ? { type: "redirect", url: form.redirectUrl }
+                : { type: "file", url: "", name: file?.name ?? (saved?.fileName || "No file chosen yet") },
+        }}
+      />
 
       <AlertDialog
         isOpen={confirming}

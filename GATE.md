@@ -14,7 +14,8 @@ Publishing is instant. No deploy, no commit.
 1. Slug: the end of the URL, e.g. `email` for `/content/email`.
 2. What they're getting: e.g. `email format template`. The page headline becomes "Here's your email format template."
 3. Pick Guide (markdown), Link or File, and add it.
-4. Publish, then copy the link.
+4. Press Preview to see both screens a visitor gets, including unsaved edits.
+5. Publish, then copy the link.
 
 **From the terminal** (in this repo):
 

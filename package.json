@@ -4,8 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && tsc --noEmit -p functions && vite build",
+    "preview": "vite preview",
+    "build:gate": "tsc --noEmit && tsc --noEmit -p functions && vite build -c vite.gate.config.ts",
+    "dev:gate": "bun run build:gate && wrangler d1 migrations apply jaxson-gate --local && wrangler pages dev --port 8788",
+    "deploy:gate": "bun run build:gate && wrangler d1 migrations apply jaxson-gate --remote && wrangler pages deploy --branch master",
+    "gate": "bun scripts/gate.ts",
+    "test:gate": "bun test ./tests/gate.e2e.ts"
   },
   "dependencies": {
     "@remixicon/react": "^4.9.0",
@@ -13,10 +18,13 @@
     "react": "^19.3.0",
     "react-aria-components": "^1.22.0",
     "react-dom": "^19.3.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "slot-text": "^0.3.4",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261208.1",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",
@@ -24,6 +32,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.4"
+    "vite": "^8.3.4",
+    "wrangler": "^4.172.1"
   }
 }

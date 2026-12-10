@@ -3,3 +3,7 @@ dist
 .DS_Store
 add-blog-entry.js
 .env.local
+dist-gate
+.wrangler
+.dev.vars
+.screenshots/

@@ -1,7 +1,7 @@
 import type { Env, PageRow } from "./env";
 import { HttpError, json, readJson } from "./http";
 import { findPage } from "./public";
-import { MAX_FILE_BYTES, RESERVED_SLUGS, SLUG_PATTERN, type AdminPage, type PageInput } from "./shared";
+import { MAX_FILE_BYTES, SLUG_PATTERN, type AdminPage, type PageInput } from "./shared";
 
 type Row = PageRow & { signups: number };
 
@@ -53,8 +53,8 @@ function assertPublishable(page: PageRow) {
 
 // Create or partially update. `If-None-Match: *` makes it create-only.
 export async function savePage(request: Request, env: Env, slug: string) {
-  if (!SLUG_PATTERN.test(slug) || RESERVED_SLUGS.has(slug)) {
-    throw new HttpError(400, "Slugs use lowercase letters, numbers and dashes. admin, api, assets and index are taken.");
+  if (!SLUG_PATTERN.test(slug)) {
+    throw new HttpError(400, "Slugs use lowercase letters, numbers and dashes.");
   }
   const input = await readJson<PageInput>(request);
   const existing = await findPage(env, slug);

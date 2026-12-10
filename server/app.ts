@@ -3,7 +3,7 @@ import { hasSession, login, logout, requireAdmin } from "./auth";
 import type { Env } from "./env";
 import { HttpError, json } from "./http";
 import { claim, download, findPage, getPage } from "./public";
-import { defaultHeadline, DEFAULT_COPY } from "./shared";
+import { defaultHeadline, DEFAULT_COPY, linkPath } from "./shared";
 
 const MAIN_SITE = "https://jaxsonsprinkles.dev";
 
@@ -67,14 +67,15 @@ export async function handle(request: Request, env: Env): Promise<Response> {
     if (path[0] === "assets" || url.pathname === "/favicon.svg" || url.pathname === "/avatar.jpg") return await env.ASSETS.fetch(request);
     if (url.pathname === "/admin" || url.pathname === "/admin/") return await shell(request, env, "/admin", 200, {});
 
-    // Everything else is a gate link. Fill in the link-preview tags per slug.
-    const slug = path.length === 1 ? path[0].toLowerCase() : "";
+    // /content/<slug> is a gate link. Fill in the link-preview tags per slug.
+    // Anything else gets the same "unavailable" page.
+    const slug = path.length === 2 && path[0] === "content" ? path[1].toLowerCase() : "";
     const page = slug ? await findPage(env, slug) : null;
     const live = page?.status === "live";
     return await shell(request, env, "/", live ? 200 : 404, {
       TITLE: live ? page.headline || defaultHeadline(page.title) : "Link unavailable",
       DESCRIPTION: live ? page.copy || DEFAULT_COPY : "This link isn't available.",
-      URL: `${url.origin}/${slug}`,
+      URL: `${url.origin}${slug ? linkPath(slug) : url.pathname}`,
     });
   } catch (error) {
     if (error instanceof HttpError) return json({ error: error.message }, error.status);

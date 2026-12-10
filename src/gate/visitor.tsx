@@ -8,7 +8,7 @@ import { Guide } from "@/gate/guide";
 import type { PublicPage } from "../../server/shared";
 import "@/gate/gate.css";
 
-const slug = location.pathname.split("/").filter(Boolean)[0]?.toLowerCase() ?? "";
+const slug = location.pathname.match(/^\/content\/([^/]+)\/?$/i)?.[1].toLowerCase() ?? "";
 
 function Shell({ wide, children }: { wide?: boolean; children: ReactNode }) {
   return (
@@ -21,7 +21,7 @@ function Shell({ wide, children }: { wide?: boolean; children: ReactNode }) {
 // A face, not a logo: this page continues a DM from a person.
 const Byline = () => (
   <div className="mb-6 flex items-center gap-3">
-    <img src="/avatar.jpg" alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
+    <img src="/avatar.jpg" alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
     <span className="text-body-medium text-text-secondary">Jaxson Sprinkles</span>
   </div>
 );

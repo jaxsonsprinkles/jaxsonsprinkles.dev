@@ -12,12 +12,12 @@ import { Textarea } from "@/components/base/textarea/textarea";
 import { DirectionProvider } from "@/components/foundations/direction/direction";
 import { api, ApiError } from "@/gate/api";
 import { Guide } from "@/gate/guide";
-import { DEFAULT_BUTTON, DEFAULT_COPY, defaultHeadline, SLUG_PATTERN, type AdminPage, type RewardType, type Signup } from "../../server/shared";
+import { DEFAULT_BUTTON, DEFAULT_COPY, defaultHeadline, linkPath, SLUG_PATTERN, type AdminPage, type RewardType, type Signup } from "../../server/shared";
 import "@/gate/gate.css";
 
 const card = "rounded-3xl border border-border-button-default bg-background-primary-default";
 
-const link = (slug: string) => `${location.origin}/${slug}`;
+const link = (slug: string) => `${location.origin}${linkPath(slug)}`;
 
 // Back/forward and refresh keep your place: #new, #edit/<slug>.
 function useHash() {
@@ -141,7 +141,7 @@ function PageList({ onSignedOut }: { onSignedOut: () => void }) {
                 className="min-w-0 rounded-md outline-none hover:opacity-70 focus-visible:ring-2 focus-visible:ring-border-focus-ring"
               >
                 <span className="block truncate text-headline-medium">{page.title}</span>
-                <span className="block truncate text-body-regular text-text-secondary">/{page.slug}</span>
+                <span className="block truncate text-body-regular text-text-secondary">{linkPath(page.slug)}</span>
               </a>
               <div className="flex shrink-0 items-center gap-3">
                 <Chip color={page.status === "live" ? "lime" : "gray"} variant="caption">{page.status === "live" ? "Live" : "Draft"}</Chip>
@@ -284,7 +284,7 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
       {back}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <h1 className="truncate text-title-2-medium">{saved ? `/${saved.slug}` : "New link"}</h1>
+          <h1 className="truncate text-title-2-medium">{saved ? saved.slug : "New link"}</h1>
           {saved && <Chip color={live ? "lime" : "gray"} variant="caption">{live ? "Live" : "Draft"}</Chip>}
         </div>
         {saved && (
@@ -309,7 +309,7 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
           value={form.slug}
           onChange={(v) => set("slug")(v.toLowerCase().replace(/[^a-z0-9-]+/g, "-"))}
           placeholder="email"
-          hint={saved ? "Fixed once created, so links you've shared keep working." : `${location.host}/${form.slug || "email"}`}
+          hint={saved ? "Fixed once created, so links you've shared keep working." : `${location.host}${linkPath(form.slug || "email")}`}
           isReadOnly={!!saved}
         />
         <Input
@@ -409,7 +409,7 @@ function Editor({ slug, onSignedOut }: { slug?: string; onSignedOut: () => void 
       <AlertDialog
         isOpen={confirming}
         onOpenChange={setConfirming}
-        title={`Delete /${saved?.slug}?`}
+        title={`Delete ${saved?.slug}?`}
         description="The link stops working. Emails you've collected are kept."
         confirmLabel="Delete"
         onConfirm={remove}

@@ -3,7 +3,7 @@
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
-import type { AdminPage, PageInput, Signup } from "../server/shared";
+import { linkPath, type AdminPage, type PageInput, type Signup } from "../server/shared";
 
 const HELP = `Usage: bun run gate <command>
 
@@ -104,12 +104,12 @@ switch (command) {
     }
 
     const { page } = await put(target, { ...body, status: values.draft ? "draft" : "live" });
-    console.log(`${page.status === "live" ? "Live" : "Draft"}: ${base}/${page.slug}`);
+    console.log(`${page.status === "live" ? "Live" : "Draft"}: ${base}${linkPath(page.slug)}`);
     break;
   }
   case "list": {
     const { pages } = await get<{ pages: AdminPage[] }>("pages");
-    for (const p of pages) console.log(`${p.status.padEnd(5)}  ${String(p.signups).padStart(5)}  ${base}/${p.slug}  ${p.title}`);
+    for (const p of pages) console.log(`${p.status.padEnd(5)}  ${String(p.signups).padStart(5)}  ${base}${linkPath(p.slug)}  ${p.title}`);
     if (!pages.length) console.log("No links yet.");
     break;
   }

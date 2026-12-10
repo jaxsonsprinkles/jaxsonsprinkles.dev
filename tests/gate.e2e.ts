@@ -67,7 +67,7 @@ describe("claim orderings", () => {
     const s = slug("unlock");
     await put(s, guide);
     expect(await (await call(`/api/gate/${s}`)).text()).not.toContain("SECRET-BODY");
-    const html = await (await call(`/${s}`)).text();
+    const html = await (await call(`/content/${s}`)).text();
     expect(html).toContain("Here&#39;s your email format template.");
     expect(html).not.toContain("SECRET-BODY");
     const claimed = await claim(s, "b@example.com");
@@ -116,9 +116,9 @@ describe("claim orderings", () => {
 });
 
 describe("publishing", () => {
-  test("cannot go live without a reward, take a reserved slug, or overwrite on create", async () => {
+  test("cannot go live without a reward, take a bad slug, or overwrite on create", async () => {
     expect((await put(slug("empty"), { ...guide, bodyMd: "" })).status).toBe(400);
-    expect((await put("admin", guide)).status).toBe(400);
+    expect((await put("Bad_Slug", guide)).status).toBe(400);
     expect((await put(slug("js"), { title: "x", rewardType: "redirect", redirectUrl: "javascript:alert(1)" })).status).toBe(400);
     await put(slug("taken"), guide);
     expect((await put(slug("taken"), guide, { "If-None-Match": "*" })).status).toBe(409);
@@ -149,9 +149,10 @@ describe("publishing", () => {
     const out = await $`bun scripts/gate.ts publish ${s} --title "cli guide" --file ${file}`
       .env({ ...process.env, GATE_URL: BASE, GATE_TOKEN: vars.API_TOKEN })
       .text();
-    expect(out).toContain(`Live: ${BASE}/${s}`);
-    expect((await call(`/${s}`)).status).toBe(200);
-    expect((await call(`/${slug("nope")}`)).status).toBe(404);
+    expect(out).toContain(`Live: ${BASE}/content/${s}`);
+    expect((await call(`/content/${s}`)).status).toBe(200);
+    expect((await call(`/content/${slug("nope")}`)).status).toBe(404);
+    expect((await call(`/${s}`)).status).toBe(404);
   });
 });
 

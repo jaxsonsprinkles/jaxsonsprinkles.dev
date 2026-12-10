@@ -1,6 +1,6 @@
 ---
 name: gate-link
-description: Publish a gated guide link on go.jaxsonsprinkles.dev (name and email unlock a markdown guide, a link, or a file). Use when asked to make, update, unpublish or check a lead-magnet link, "comment X and I'll send you Y" page, or its signups.
+description: Publish a gated guide link on go.jaxsonsprinkles.dev/content/<slug> (name and email unlock a markdown guide, a link, or a file). Use when asked to make, update, unpublish or check a lead-magnet link, "comment X and I'll send you Y" page, or its signups.
 ---
 
 # gate-link

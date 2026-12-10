@@ -42,9 +42,10 @@ export interface PublicPage {
 }
 
 export const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
-export const RESERVED_SLUGS = new Set(["admin", "api", "assets", "index"]);
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
+// Where a gate link lives on the site: /content/<slug>.
+export const linkPath = (slug: string) => `/content/${slug}`;
 export const defaultHeadline = (title: string) => `Here's your ${title}.`;
 export const DEFAULT_COPY = "Enter your name and email and it's yours.";
 export const DEFAULT_BUTTON = "Get it";

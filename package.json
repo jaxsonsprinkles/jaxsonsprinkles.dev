@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "build:gate": "tsc --noEmit && tsc --noEmit -p functions && vite build -c vite.gate.config.ts",
     "dev:gate": "bun run build:gate && wrangler d1 migrations apply jaxson-gate --local && wrangler pages dev --port 8788",
-    "deploy:gate": "bun run build:gate && wrangler d1 migrations apply jaxson-gate --remote && wrangler pages deploy",
+    "deploy:gate": "bun run build:gate && wrangler d1 migrations apply jaxson-gate --remote && wrangler pages deploy --branch master",
     "gate": "bun scripts/gate.ts",
     "test:gate": "bun test ./tests/gate.e2e.ts"
   },

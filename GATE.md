@@ -28,9 +28,11 @@ Add `--draft` to save without going live. Publishing an existing slug overwrites
 Also: `bun run gate list`, `show <slug>`, `unpublish <slug>`, `delete <slug>`, `signups <slug>`,
 `contacts` (CSV of every email). `bun run gate --help` lists all options.
 
-**With an agent:** in Claude Code inside this repo, ask for it, e.g.
-"make a gate link called email for my email format template: <paste the content>".
-It uses the skill in `.claude/skills/gate-link`.
+**With an agent:** say what you want and show it the material, e.g. "make a freebie called email
+from this template: <paste>". The `freebie` skill (`.claude/skills/freebie`) writes it, previews it
+at phone width, publishes it and checks it is live. To use it from any folder:
+
+    ln -s "$PWD/.claude/skills/freebie" ~/.claude/skills/freebie
 
 ## First-time setup (once)
 

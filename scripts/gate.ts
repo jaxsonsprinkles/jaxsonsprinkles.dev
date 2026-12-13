@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Publish and manage gated links from the terminal. See .claude/skills/gate-link/SKILL.md.
+// Publish and manage gated links from the terminal. See .claude/skills/freebie/SKILL.md.
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { parseArgs } from "node:util";

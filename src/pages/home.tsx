@@ -28,9 +28,9 @@ const stack = [
 ];
 
 const work = [
+  { name: "dx", href: "https://dxmcp.com", domain: "dxmcp.com", icon: "/dx.svg", desc: "AI social media manager for Reels and TikTok" },
   { name: "Cadence", href: "https://cadencelabs.tech", domain: "cadencelabs.tech", icon: "/cadence.png", desc: "Pressure-sensing insoles that flag injury risk in runners" },
   { name: "Mochi", href: "https://mochitext.com", domain: "mochitext.com", desc: "Calorie tracking via iMessage: just text a meal" },
-  { name: "Forge", href: "https://github.com/jaxsonsprinkles/forge", domain: "github.com", desc: "Self-improving AI agent framework" },
   { name: "Avian", href: "https://avian.sh", domain: "avian.sh", desc: "AI outreach research: turn any name into a conversation" },
 ];
 
@@ -65,16 +65,11 @@ export function HomePage() {
             </span>
           </LinkPreview>
           , a high school founder building{" "}
-          <LinkPreview href="https://cadencelabs.tech" src="/previews/cadence.png" className="hero-link">
-            <img src="/cadence.png" alt="" className="hero-logo" />
-            Cadence
+          <LinkPreview href="https://dxmcp.com" src="/previews/dx.png" className="hero-link">
+            <img src="/dx.svg" alt="" className="hero-logo" />
+            dx
           </LinkPreview>{" "}
-          for runners and{" "}
-          <LinkPreview href="https://avian.sh" src="/previews/avian.png" className="hero-link">
-            <img src="/avian.png" alt="" className="hero-logo" />
-            Avian
-          </LinkPreview>{" "}
-          for other students and developers.
+          for other creators.
         </h1>
       </section>
 

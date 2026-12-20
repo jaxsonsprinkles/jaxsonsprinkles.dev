@@ -65,6 +65,11 @@ export function HomePage() {
             </span>
           </LinkPreview>
           , a high school founder building{" "}
+          <LinkPreview href="https://cadencelabs.tech" src="/previews/cadence.png" className="hero-link">
+            <img src="/cadence.png" alt="" className="hero-logo" />
+            Cadence
+          </LinkPreview>{" "}
+          for runners and{" "}
           <LinkPreview href="https://dxmcp.com" src="/previews/dx.png" className="hero-link">
             <img src="/dx.svg" alt="" className="hero-logo" />
             dx

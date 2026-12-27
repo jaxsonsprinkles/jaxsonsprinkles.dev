@@ -38,10 +38,10 @@ const work = [
 
 const contacts = [
   { name: "Email", icon: "/blocks/dock-email.png", href: "mailto:jaxsonsprinkles@gmail.com" },
+  { name: "Cal.com", icon: "/blocks/dock-cal.png", href: "https://cal.com/jaxsonsprinkles" },
   { name: "X", icon: "/blocks/dock-x.png", href: "https://x.com/jaxsonsprinkles" },
   { name: "LinkedIn", icon: "/blocks/dock-linkedin.png", href: "https://linkedin.com/in/jaxsonsprinkles" },
   { name: "GitHub", icon: "/blocks/dock-github.png", href: "https://github.com/jaxsonsprinkles" },
-  { name: "Cal.com", icon: "/blocks/dock-cal.png", href: "https://cal.com/jaxsonsprinkles" },
   { name: "Instagram", icon: "/blocks/dock-instagram.png", href: "https://instagram.com/jaxsonsprinkles" },
 ];
 

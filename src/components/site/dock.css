@@ -1,56 +1,55 @@
 .dh-dock {
   --dh-dock-size: 44px;
+  --dh-dock-spread: 0px;
   position: relative;
   display: flex;
   align-items: flex-end;
   height: calc(var(--dh-dock-size) + 16px);
   padding: 0 5px 8px;
+  font-family: inherit;
+}
+/* The tray is its own empty layer so it can widen without re-laying out the icons. */
+.dh-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--dh-dock-spread));
   border-radius: 18px;
   background: var(--color-background-secondary-default);
   box-shadow:
     inset 0 0 0 1px var(--color-separator-border),
     0 6px 16px -10px rgb(0 0 0 / 0.2);
-  font-family: inherit;
 }
 .dh-dock a {
   position: relative;
   flex: none;
-  width: calc(var(--dh-dock-size) * var(--dh-dock-scale, 1));
-  height: calc(var(--dh-dock-size) * var(--dh-dock-scale, 1));
+  width: var(--dh-dock-size);
+  height: var(--dh-dock-size);
   margin: 0 2.5px;
-  border-radius: 24%;
   outline: none;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    width 180ms cubic-bezier(0.23, 1, 0.32, 1),
-    height 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  touch-action: manipulation;
 }
-.dh-dock[data-near] a {
-  transition-duration: 90ms;
-}
+/* Drawn at its largest size and scaled down, so it stays sharp while it grows. */
 .dh-dock img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.3)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.18));
-  transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  position: absolute;
+  left: -20%;
+  bottom: 0;
+  width: 140%;
+  height: 140%;
+  max-width: none;
+  border-radius: 22.5%;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.2);
+  transform-origin: 50% 100%;
+  transform: scale(calc(var(--dh-dock-scale, 1) / 1.4));
+  will-change: transform;
+  transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .dh-dock a:active img {
-  transform: scale(0.92);
+  scale: 0.92;
 }
-.dh-dock a:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-accent-500);
-}
-.dh-dock a[data-running]::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 3px;
-  height: 3px;
-  margin-left: -1.5px;
-  border-radius: 50%;
-  background: var(--color-text-tertiary);
+.dh-dock a:focus-visible img {
+  outline: 3px solid var(--color-accent-500);
+  outline-offset: 2px;
 }
 .dh-dock a[data-opening] img {
   animation: dh-dock-hop 520ms cubic-bezier(0.3, 0, 0.3, 1);
@@ -61,48 +60,42 @@
   bottom: calc(100% + 8px);
   padding: 2px 8px;
   border-radius: 7px;
-  background: rgb(12 18 40 / 0.78);
-  box-shadow:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.12),
-    0 1px 2px 0 rgb(5 20 90 / 0.35);
+  background: rgb(12 18 40 / 0.9);
   color: #fff;
   font-size: 11px;
   line-height: 16px;
   white-space: nowrap;
   opacity: 0;
-  filter: blur(4px);
   transform: translate(-50%, 4px);
   pointer-events: none;
   transition:
     opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
-    filter 150ms cubic-bezier(0.23, 1, 0.32, 1),
     transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 .dh-dock a:focus-visible span {
   opacity: 1;
-  filter: none;
   transform: translate(-50%, 0);
 }
 @media (hover: hover) {
   .dh-dock a:hover span {
     opacity: 1;
-    filter: none;
     transform: translate(-50%, 0);
   }
 }
+/* `translate`, not `transform`, so the hop adds to the swell instead of replacing it. */
 @keyframes dh-dock-hop {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-22%); }
-  70% { transform: translateY(0); }
-  85% { transform: translateY(-6%); }
+  0%, 100% { translate: 0 0; }
+  40% { translate: 0 -10px; }
+  70% { translate: 0 0; }
+  85% { translate: 0 -3px; }
 }
 @media (max-width: 420px) {
   .dh-dock { --dh-dock-size: 40px; }
 }
+@media (max-width: 340px) {
+  .dh-dock { --dh-dock-size: 38px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .dh-dock a,
   .dh-dock img,
   .dh-dock span { transition: none; }
   .dh-dock a[data-opening] img { animation: none; }

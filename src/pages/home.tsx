@@ -1,5 +1,5 @@
 import { RiArrowRightLine, RiArrowRightUpLine } from "@remixicon/react";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Layout } from "@/components/site/layout";
 import { SectionLabel } from "@/components/site/section-label";
 import { GithubGraph } from "@/components/site/github-graph";
@@ -41,14 +41,33 @@ const contacts = [
   { name: "X", icon: "/blocks/dock-x.png", href: "https://x.com/jaxsonsprinkles" },
   { name: "LinkedIn", icon: "/blocks/dock-linkedin.png", href: "https://linkedin.com/in/jaxsonsprinkles" },
   { name: "GitHub", icon: "/blocks/dock-github.png", href: "https://github.com/jaxsonsprinkles" },
+  { name: "Cal.com", icon: "/blocks/dock-cal.png", href: "https://cal.com/jaxsonsprinkles" },
   { name: "Instagram", icon: "/blocks/dock-instagram.png", href: "https://instagram.com/jaxsonsprinkles" },
 ];
 
-function Footer() {
+// Draws once, when first scrolled to. Looping it kept the whole page busy.
+function Signature() {
+  const box = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setSeen(true), { threshold: 0.4 });
+    observer.observe(box.current!);
+    return () => observer.disconnect();
+  }, []);
+
   const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
+    <div ref={box} className="signature">
+      {seen && <dotlottie-wc src="/signature.json" className="signature" autoplay={animate} speed="1.5" />}
+    </div>
+  );
+}
+
+function Footer() {
+  return (
     <footer className="px-0 pt-8 pb-6 text-center text-caption-1-medium text-text-tertiary">
-      <dotlottie-wc src="/signature.json" className="signature" autoplay={animate} loop={animate} speed="1.5" />
+      <Signature />
       design inspired by{" "}
       <LinkButton href="https://tanvir.io" target="_blank" rel="noopener noreferrer" variant="secondary" size="xs" className="underline">
         tanvir.io

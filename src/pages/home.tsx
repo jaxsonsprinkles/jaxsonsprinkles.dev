@@ -153,10 +153,8 @@ export function HomePage() {
         <p className="page-sub mb-5">
           Always open to interesting conversations: project ideas, collaborations, or just to say hi.
         </p>
-        <div className="overflow-hidden rounded-xl">
-          <div className="dh-dock-frame">
-            <Dock apps={contacts} label="Contact links" />
-          </div>
+        <div className="flex justify-center pt-8">
+          <Dock apps={contacts} label="Contact links" />
         </div>
       </section>
     </Layout>

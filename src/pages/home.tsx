@@ -1,9 +1,11 @@
 import { RiArrowRightLine, RiArrowRightUpLine } from "@remixicon/react";
+import { useEffect } from "react";
 import { Layout } from "@/components/site/layout";
 import { SectionLabel } from "@/components/site/section-label";
 import { GithubGraph } from "@/components/site/github-graph";
 import { LinkPreview } from "@/components/site/link-preview";
 import { Hint } from "@/components/site/hint";
+import { Dock } from "@/components/site/dock";
 import { LinkButton } from "@/components/base/buttons/link-button";
 import { posts } from "@/content/posts";
 
@@ -34,6 +36,14 @@ const work = [
   { name: "Avian", href: "https://avian.sh", domain: "avian.sh", desc: "AI outreach research: turn any name into a conversation" },
 ];
 
+const contacts = [
+  { name: "Email", icon: "/blocks/dock-email.png", href: "mailto:jaxsonsprinkles@gmail.com" },
+  { name: "X", icon: "/blocks/dock-x.png", href: "https://x.com/jaxsonsprinkles" },
+  { name: "LinkedIn", icon: "/blocks/dock-linkedin.png", href: "https://linkedin.com/in/jaxsonsprinkles" },
+  { name: "GitHub", icon: "/blocks/dock-github.png", href: "https://github.com/jaxsonsprinkles" },
+  { name: "Instagram", icon: "/blocks/dock-instagram.png", href: "https://instagram.com/jaxsonsprinkles" },
+];
+
 function Footer() {
   const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
@@ -48,6 +58,11 @@ function Footer() {
 }
 
 export function HomePage() {
+  // The page renders after load, so the browser can't jump to #contact by itself.
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, []);
+
   return (
     <Layout footer={<Footer />}>
       <section className="hero">
@@ -130,6 +145,18 @@ export function HomePage() {
               <RiArrowRightLine className="row-arrow size-4" aria-hidden />
             </a>
           ))}
+        </div>
+      </section>
+
+      <section id="contact" className="scroll-mt-13">
+        <SectionLabel>Contact</SectionLabel>
+        <p className="page-sub mb-5">
+          Always open to interesting conversations: project ideas, collaborations, or just to say hi.
+        </p>
+        <div className="overflow-hidden rounded-xl">
+          <div className="dh-dock-frame">
+            <Dock apps={contacts} label="Contact links" />
+          </div>
         </div>
       </section>
     </Layout>

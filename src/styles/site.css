@@ -134,21 +134,6 @@ body {
   .about-photo img { width: 100%; aspect-ratio: 9/8; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-separator-border); filter: grayscale(15%); }
   .signature { display: block; width: 220px; height: 136px; aspect-ratio: 295 / 182; margin: 0 auto 8px; }
 
-  /* Contact */
-  .contact-intro { font-size: 0.93rem; color: var(--color-text-secondary); line-height: 1.75; margin-bottom: 40px; max-width: 420px; }
-  .contact-row { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--color-separator-border); }
-  .contact-row-icon {
-    width: 34px; height: 34px; border: 1px solid var(--color-separator-border); border-radius: 7px; display: flex;
-    align-items: center; justify-content: center; color: var(--color-text-secondary); flex-shrink: 0; transition: border-color 0.15s, color 0.15s;
-  }
-  .contact-row:hover .contact-row-icon { border-color: var(--color-text-secondary); color: var(--color-text-primary); }
-  .contact-row-icon svg { width: 14px; height: 14px; }
-  .contact-row-info { flex: 1; }
-  .contact-row-label { font-size: 0.9rem; font-weight: 500; margin-bottom: 1px; transition: color 0.15s; }
-  .contact-row:hover .contact-row-label { color: var(--color-accent-600); }
-  .contact-row-handle { font-size: 0.72rem; color: var(--color-text-tertiary); }
-  .contact-row:hover .row-arrow { opacity: 1; transform: translate(2px, -2px); }
-
   /* Blog entry */
   .blog-back { margin-bottom: 36px; }
   .blog-entry-header { margin-bottom: 36px; }

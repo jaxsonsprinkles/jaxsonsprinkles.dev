@@ -7,7 +7,6 @@ const links: { href: string; label: string; match: string[]; desktop: boolean; e
   { href: "/index.html", label: "Home", match: ["", "index.html"], desktop: true },
   { href: "/blog.html", label: "Writing", match: ["blog.html"], desktop: true },
   { href: "/about.html", label: "About", match: ["about.html"], desktop: true },
-  { href: "/contact.html", label: "Contact", match: ["contact.html"], desktop: true },
   { href: "/resume.pdf", label: "Resume", match: [], desktop: true, external: true },
 ];
 
